@@ -1,0 +1,15 @@
+# udev rules for ASUS ROG/TUF N-KEY keyboard RGB control (hidraw access)
+# Install: sudo cp 99-asus-aura.rules /etc/udev/rules.d/
+# Reload:  sudo udevadm control --reload && sudo udevadm trigger
+#
+# This grants read/write access to the ASUS keyboard HID device for
+# the current logged-in user (via TAG+="uaccess"), so you can run
+# rog-kbd-rgb without root.
+
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1854", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1869", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1866", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18c6", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="19b6", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a30", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b4c", TAG+="uaccess"
